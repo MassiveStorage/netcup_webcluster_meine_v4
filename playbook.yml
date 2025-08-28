@@ -1,0 +1,15 @@
+---
+- hosts: playgroundnodes
+  become: true
+  become_method: sudo
+  vars_files:
+    - vars/vars.yml
+  roles:
+    - requirements
+    - php
+    - nginx
+    - mysql
+  tasks:
+    - name: test
+      debug:
+        msg: "{{ testvar }}"

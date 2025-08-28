@@ -1,0 +1,21 @@
+- name: update apt cache
+  apt:
+    update_cache: yes
+
+- name: install default management packages
+  apt:
+    name:
+      - tmux
+      - vim
+      - wget
+      - less
+      - htop
+      - bash-completion
+      - man
+      - manpages
+      - man-db
+    state: present
+
+- name: set timezone
+  timezone:
+    name: Europe/Berlin
